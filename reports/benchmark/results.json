@@ -1,0 +1,99 @@
+{
+  "source": "Olist CSV files",
+  "cohort_audit": {
+    "input_orders": 99441,
+    "excluded_no_observed_delivery": 3030,
+    "excluded_invalid_dates": 76,
+    "eligible_orders": 96335
+  },
+  "splits": {
+    "train": {
+      "orders": 47770,
+      "late_orders": 2387,
+      "late_rate": 0.04996859953945991
+    },
+    "validation": {
+      "orders": 17680,
+      "late_orders": 2101,
+      "late_rate": 0.11883484162895927
+    },
+    "test": {
+      "orders": 25492,
+      "late_orders": 1066,
+      "late_rate": 0.04181704064020085
+    }
+  },
+  "cutoffs": {
+    "validation_start": "2018-02-01",
+    "test_start": "2018-05-01",
+    "observed_until": "2018-09-01"
+  },
+  "review_fraction": 0.1,
+  "selected_on_validation": "logistic",
+  "validation": {
+    "shortest_promise": {
+      "average_precision": 0.11182290696003344,
+      "roc_auc": 0.49591165739867726,
+      "brier": null,
+      "orders_flagged": 1761,
+      "late_orders_flagged": 68,
+      "recall_at_capacity": 0.03236554021894336,
+      "precision_at_capacity": 0.03861442362294151
+    },
+    "logistic": {
+      "average_precision": 0.24637689274822444,
+      "roc_auc": 0.6878445364476198,
+      "brier": 0.1048548288929269,
+      "orders_flagged": 1761,
+      "late_orders_flagged": 472,
+      "recall_at_capacity": 0.22465492622560684,
+      "precision_at_capacity": 0.2680295286768881
+    },
+    "hist_gradient_boosting": {
+      "average_precision": 0.22966907262397623,
+      "roc_auc": 0.6848713588530478,
+      "brier": 0.10522731977702866,
+      "orders_flagged": 1761,
+      "late_orders_flagged": 439,
+      "recall_at_capacity": 0.20894811994288434,
+      "precision_at_capacity": 0.249290176036343
+    }
+  },
+  "test": {
+    "shortest_promise": {
+      "average_precision": 0.10366787902651486,
+      "roc_auc": 0.6749559184696773,
+      "brier": null,
+      "orders_flagged": 2539,
+      "late_orders_flagged": 218,
+      "recall_at_capacity": 0.2045028142589118,
+      "precision_at_capacity": 0.08586057502953919
+    },
+    "logistic": {
+      "average_precision": 0.0792101959240963,
+      "roc_auc": 0.695824997476776,
+      "brier": 0.04015499664067091,
+      "orders_flagged": 2539,
+      "late_orders_flagged": 226,
+      "recall_at_capacity": 0.21200750469043153,
+      "precision_at_capacity": 0.08901142181961402
+    },
+    "hist_gradient_boosting": {
+      "average_precision": 0.08248534959026951,
+      "roc_auc": 0.6964498122675234,
+      "brier": 0.040525541270451305,
+      "orders_flagged": 2539,
+      "late_orders_flagged": 241,
+      "recall_at_capacity": 0.22607879924953095,
+      "precision_at_capacity": 0.09491925955100433
+    }
+  },
+  "paired_test_recall_vs_shortest_promise": {
+    "estimate": 0.0075046904315197,
+    "ci95": [
+      -0.13437273955152704,
+      0.15237633294562652
+    ],
+    "weeks": 18
+  }
+}
